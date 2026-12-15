@@ -1,9 +1,12 @@
 package org.pceinrichter;
 
+import org.pceinrichter.view.MainView;
+
+import javax.swing.*;
 
 public class Main {
-    static void main() {
-            System.out.println("GEH ARBEITEN DU NUTZNIESER");
-        }
-    }
 
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> new MainView().start());
+    }
+}

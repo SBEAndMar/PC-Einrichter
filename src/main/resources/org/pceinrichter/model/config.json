@@ -1,0 +1,17 @@
+{
+  "apps": [
+    {
+      "name": "VLC",
+      "wingetId": "VideoLAN.VLC"
+    },
+    {
+      "name": "7-Zip",
+      "wingetId": "7zip.7zip"
+    },
+    {
+      "name": "Notepad++",
+      "wingetId": "Notepad++.Notepad++",
+      "extraArgs": ["--scope", "machine"]
+    }
+  ]
+}
