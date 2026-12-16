@@ -12,6 +12,10 @@
       "name": "Notepad++",
       "wingetId": "Notepad++.Notepad++",
       "extraArgs": ["--scope", "machine"]
+    },
+    {
+      "name": "Steam",
+      "wingetId": "Valve.Steam"
     }
   ]
 }
