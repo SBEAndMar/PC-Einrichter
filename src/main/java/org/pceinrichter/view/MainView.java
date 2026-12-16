@@ -1,5 +1,7 @@
 package org.pceinrichter.view;
 
+import com.formdev.flatlaf.FlatClientProperties;
+import com.formdev.flatlaf.FlatDarkLaf;
 import org.pceinrichter.controller.InstallController;
 import org.pceinrichter.model.AppEntry;
 import org.pceinrichter.model.ConfigLoader;
@@ -10,6 +12,19 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class MainView extends JFrame {
+
+    // Runs once when the class is loaded, before any Swing component exists.
+    // Use FlatLightLaf instead of FlatDarkLaf for a light theme.
+    static {
+        UIManager.put("Button.arc", 12);
+        UIManager.put("Component.arc", 12);
+        UIManager.put("CheckBox.arc", 6);
+        UIManager.put("ProgressBar.arc", 12);
+        UIManager.put("TextComponent.arc", 12);
+        UIManager.put("ScrollBar.thumbArc", 999);
+        UIManager.put("ScrollBar.thumbInsets", new Insets(2, 2, 2, 2));
+        FlatDarkLaf.setup();
+    }
 
     private List<AppEntry> apps;
     private final List<JCheckBox> boxes = new ArrayList<>();
@@ -39,30 +54,51 @@ public class MainView extends JFrame {
 
     private void buildUi() {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setLayout(new BorderLayout(10, 10));
+        ((JComponent) getContentPane()).setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
+
+        // Header (top)
+        JLabel title = new JLabel("PC Einrichter");
+        title.putClientProperty(FlatClientProperties.STYLE_CLASS, "h2");
+        JLabel subtitle = new JLabel("Select the apps you want to install");
+        subtitle.putClientProperty(FlatClientProperties.STYLE_CLASS, "medium");
+        JPanel header = new JPanel(new GridLayout(2, 1));
+        header.add(title);
+        header.add(subtitle);
 
         // Checkbox list (left)
         JPanel checkPanel = new JPanel();
         checkPanel.setLayout(new BoxLayout(checkPanel, BoxLayout.Y_AXIS));
-        checkPanel.setBorder(BorderFactory.createTitledBorder("Apps"));
+        checkPanel.setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
         for (AppEntry app : apps) {
             JCheckBox box = new JCheckBox(app.name(), true);
             boxes.add(box);
             checkPanel.add(box);
+            checkPanel.add(Box.createVerticalStrut(4));
         }
+        JScrollPane checkScroll = new JScrollPane(checkPanel);
+        checkScroll.setBorder(BorderFactory.createTitledBorder("Apps"));
+        checkScroll.setPreferredSize(new Dimension(200, 0));
 
         // Log area (center)
         logArea.setEditable(false);
         logArea.setFont(new Font(Font.MONOSPACED, Font.PLAIN, 12));
+        logArea.setMargin(new Insets(8, 8, 8, 8));
+        JScrollPane logScroll = new JScrollPane(logArea);
+        logScroll.setBorder(BorderFactory.createTitledBorder("Log"));
 
         // Progress bar + button (bottom)
         progressBar.setVisible(false);
-        JPanel bottom = new JPanel(new BorderLayout(5, 5));
-        bottom.setBorder(BorderFactory.createEmptyBorder(5, 5, 5, 5));
+        installBtn.setMargin(new Insets(8, 20, 8, 20));
+        getRootPane().setDefaultButton(installBtn);   // FlatLaf paints it in the accent color
+
+        JPanel bottom = new JPanel(new BorderLayout(10, 0));
         bottom.add(progressBar, BorderLayout.CENTER);
         bottom.add(installBtn, BorderLayout.EAST);
 
-        add(new JScrollPane(checkPanel), BorderLayout.WEST);
-        add(new JScrollPane(logArea), BorderLayout.CENTER);
+        add(header, BorderLayout.NORTH);
+        add(checkScroll, BorderLayout.WEST);
+        add(logScroll, BorderLayout.CENTER);
         add(bottom, BorderLayout.SOUTH);
 
         pack();
